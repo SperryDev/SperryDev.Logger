@@ -1,12 +1,12 @@
 <Solution>
-  <Folder Name="/Solution Items/">
-    <File Path="SperryDev.Logger.snk" />
-  </Folder>
-  <Folder Name="/src/">
-    <Project Path="src/SperryDev.Logger/SperryDev.Logger.csproj" />
+  <Folder Name="/Logger.Viewer/">
     <Project Path="src/SperryDev.Logger.Viewer/SperryDev.Logger.Viewer.csproj" />
   </Folder>
-  <Folder Name="/tests/">
+  <Folder Name="/Logger/">
+    <Project Path="src/SperryDev.Logger/SperryDev.Logger.csproj" />
     <Project Path="tests/SperryDev.Logger.Tests/SperryDev.Logger.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="SperryDev.Logger.snk" />
   </Folder>
 </Solution>
