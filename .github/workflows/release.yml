@@ -133,6 +133,16 @@ jobs:
             dotnet nuget push $pkg.FullName --source https://nuget.pkg.github.com/SperryDev/index.json --api-key $env:GITHUB_TOKEN --skip-duplicate
           }
 
+      - name: Make packages public
+        shell: pwsh
+        env:
+          PACKAGES_ADMIN_TOKEN: ${{ secrets.PACKAGES_ADMIN_TOKEN }}
+        run: |
+          $headers = @{ Authorization = "Bearer $env:PACKAGES_ADMIN_TOKEN"; Accept = 'application/vnd.github+json'; 'X-GitHub-Api-Version' = '2022-11-28' }
+          $body = '{"visibility":"public"}'
+          Invoke-RestMethod -Method Patch -Uri 'https://api.github.com/orgs/SperryDev/packages/nuget/SperryDev.Logger/visibility' -Headers $headers -Body $body -ContentType 'application/json'
+          Invoke-RestMethod -Method Patch -Uri 'https://api.github.com/user/packages/nuget/SperryDev.Logger/visibility' -Headers $headers -Body $body -ContentType 'application/json'
+
   release:
     needs: installer
     if: github.event_name == 'push'
